@@ -10,8 +10,8 @@
 - **数字起卦**：三个正整数生成上下卦及一个动爻。页面明确说明这是便于体验的简化数字取卦法，不冒称完整梅花易数历法排数。
 - **卦象计算**：根据上下经卦矩阵查得文王卦序；老阴（6）变阳、老阳（9）变阴，少阴（8）和少阳（7）不变。
 - **六十四卦库**：搜索卦名、卦序或主题，查看卦画、上下卦、卦意及六条爻辞。
-- **经文来源**：显示《御纂周易折中》武英殿刊本爻辞及逐爻原刻影像链接。
-- **原文与释读分层**：古籍文字单独呈现；「易数编者释读」为现代编辑性阅读辅助，不冒充古注或权威训诂。
+- **经文来源**：显示《御纂周易折中》武英殿刊本爻辞、繁简对照及馆藏来源入口；哈佛 NRS 逐页链接出现 403 时明确退回可访问的资料来源页，不将其标成原刻直达。
+- **逐爻白话译意**：本卦和之卦均可查看六爻，每一爻并列简体原文、繁体底本、易数编者白话译意与爻位提示；译意是现代释义，不冒充古注或逐字训诂。
 - **隐私优先**：起卦和计算均在浏览器本地完成，不需要 API Key、不将问事内容发送给服务器；最近的卦象摘要只保存在本机浏览器 localStorage。
 
 ## 本地开发
@@ -32,14 +32,11 @@ npm run preview
 
 构建产物在 `dist/`。构建前自动运行 `scripts/convert-data.mjs`，使用 OpenCC 将原始繁体资料转换成简体中文，生成 `public/data/hexagrams.json`，由 Vite 打包。浏览器运行时不需要外部翻译接口。
 
-## GitHub Pages 部署
+## Cloudflare Pages 部署
 
-仓库包含 `.github/workflows/deploy.yml`：
-1. 打开 GitHub 仓库 Settings → Pages。
-2. 在 Build and deployment 中选择 GitHub Actions。
-3. 推送到 main 或手动运行 Deploy 工作流，即会构建并发布 dist。
+本仓库已连接 Cloudflare Pages 项目 `yi-shu`，生产分支为 `main`，构建命令为 `npm run build`，输出目录为 `dist`。推送到 main 会自动构建并发布。
 
-其他静态主机（Cloudflare Pages / Vercel / Netlify）配置：
+其他静态主机（Vercel / Netlify）配置：
 - Build command：`npm run build`
 - Output directory：`dist`
 - Node.js：20+
