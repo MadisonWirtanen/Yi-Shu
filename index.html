@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e8">
+<meta name="description" content="易数——易经原典查询、六十四卦检索、铜钱六掷与本卦变卦解读。">
+<title>易数 · 观变知时</title><link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="shell">
+<header class="nav">
+ <a class="brand" href="#top"><span class="brand-symbol"><i></i><i></i><i></i></span><span><b>易数</b><small>YI SHU · THE BOOK OF CHANGES</small></span></a>
+ <nav id="nav-links"><a href="#cast">起一卦</a><a href="#catalog">六十四卦</a><a href="#learn">易学入门</a><a href="#about">关于易数</a></nav>
+ <a class="nav-cta" href="#cast">开始占问 <span>↗</span></a>
+ <button class="menu" id="menu" aria-label="打开导航" aria-expanded="false">☰</button>
+</header>
+<main id="top">
+<section class="hero wrap">
+ <div class="hero-text">
+  <div class="eyebrow"><span></span> 易 · 观变化而知进退</div>
+  <h1>一念入卦，<br><em>观变知时。</em></h1>
+  <p>在纷繁之中，先把问题放稳。以六次铜钱之掷，观本卦、察动爻、参之卦；让古老的象与辞，成为审视当下的一面镜子。</p>
+  <div class="hero-buttons"><a class="btn dark" href="#cast">开始起卦 <b>↗</b></a><a class="underlink" href="#catalog">先读六十四卦 <span>→</span></a></div>
+  <div class="hero-note"><span>易</span> 原文有据 · 算法透明 · 仅在本机运行</div>
+ </div>
+ <div class="hero-art"><div class="ring one"></div><div class="ring two"></div><div class="art-medallion"><small>THE WAY OF CHANGE</small><div class="art-gua"><i></i><i class="yin"></i><i></i></div><label>观象 · 玩辞 · 察变</label></div><span class="art-mark a">乾 ☰</span><span class="art-mark b">坤 ☷</span><span class="art-mark c">阴 / 阳</span></div>
+ <div class="hero-foot"><span>01 — 观象</span><i></i><span>万物皆有其时</span></div>
+</section>
+<section class="section wrap" id="cast">
+ <div class="section-head"><div><div class="eyebrow"><span></span> THE DIVINATION</div><h2>起一卦<span>。</span></h2></div><p>心中默念所问之事，依次掷出六爻。<br>卦由下而上成形，变化也由此开始。</p></div>
+ <div class="cast-layout">
+  <div class="cast-main">
+   <article class="panel question"><div class="panel-label"><b>壹</b> 所问何事 <small>可留空</small></div>
+    <textarea id="question" rows="2" maxlength="160" placeholder="写下你此刻真正想问的事……"></textarea>
+    <div class="question-bottom"><div class="chips"><button class="chip active" data-topic="人生选择">选择</button><button class="chip" data-topic="事业工作">事业</button><button class="chip" data-topic="感情关系">感情</button><button class="chip" data-topic="学业成长">学业</button><button class="chip" data-topic="财务规划">财务</button><button class="chip" data-topic="人际家庭">人际</button></div><small id="chars">0 / 160</small></div>
+   </article>
+   <article class="panel method"><div class="panel-label"><b>贰</b> 选择起卦方式 <small>本机随机</small></div>
+    <div class="method-tabs"><button class="method-tab active" data-method="coin"><strong>☷</strong><span><b>铜钱六掷</b><small>传统三钱法 · 逐爻揭晓</small></span></button><button class="method-tab" data-method="number"><strong>Ⅲ</strong><span><b>数字起卦</b><small>以三数取上下卦与动爻</small></span></button></div>
+    <div id="coin-method">
+     <div class="coin-caption"><b>三枚铜钱 · 每次一掷</b><small>由下爻起，连掷六次</small></div>
+     <div class="coins" id="coins"><div class="coin-unit"><div class="coin"><span>正</span></div><small>第一钱</small></div><div class="coin-unit"><div class="coin"><span>正</span></div><small>第二钱</small></div><div class="coin-unit"><div class="coin"><span>正</span></div><small>第三钱</small></div></div>
+     <div class="toss-progress"><i></i><span id="toss-status">静心片刻，准备起卦</span><b id="progress">0 / 6</b></div>
+     <div class="toss-buttons"><button class="btn dark" id="toss">掷下第一爻 <b>↗</b></button><button class="btn outline" id="toss-all">连续六掷</button><button class="reset" id="reset" aria-label="重新起卦" title="重新起卦">↺</button></div>
+     <small class="method-hint">正面记 3，背面记 2；三钱之和为 6、7、8、9。六与九为动爻。</small>
+    </div>
+    <div id="number-method" class="hidden"><p class="number-hint">输入三个正整数。前两数取上下卦，三数之和定动爻。这是便于体验的简化数字取卦法，并非完整梅花易数历法排数。</p><div class="number-fields"><label>第一数<input id="num-a" type="number" min="1" value="7"></label><label>第二数<input id="num-b" type="number" min="1" value="3"></label><label>第三数<input id="num-c" type="number" min="1" value="9"></label></div><button class="btn dark full" id="cast-number">以此三数起卦 <b>↗</b></button></div>
+   </article>
+  </div>
+  <aside class="cast-aside">
+   <article class="panel live"><div class="panel-label"><b>叁</b> 卦象生成 <small id="live-state">待起卦</small></div><div class="live-caption"><b>本卦 · 六爻</b><small>自下而上</small></div>
+    <div class="live-picture" id="live-gua"><div class="placeholder-gua">易<small>六爻将依次呈现于此</small></div></div>
+    <div class="ledger" id="ledger"><div class="ledger-empty">尚未掷币。每完成一掷，这里便记录一爻。</div></div>
+    <div class="legend"><span><i class="yang"></i> 阳爻</span><span><i class="yin"></i> 阴爻</span><span><i class="move"></i> 动爻</span></div>
+   </article>
+   <div class="privacy"><span>⌂</span><div><b>你的问题，只留在此处</b><p>起卦、计算与历史记录均在浏览器本地完成，不会上传问事内容或占卜结果。</p></div></div>
+  </aside>
+ </div>
+</section>
+<section class="section wrap result-section hidden" id="result" aria-live="polite">
+ <div class="eyebrow"><span></span> THE READING · 卦成</div>
+ <div class="result-meta"><div><small>所问</small><p id="result-question">—</p></div><time id="result-time"></time></div>
+ <div class="gua-pair" id="gua-pair"></div>
+ <article class="panel overview" id="overview"></article>
+ <div class="reading-grid"><article class="panel reading"><div class="panel-label"><b>肆</b> 动爻原文与释读 <small>武英殿本爻辞</small></div><div id="moving-readings"></div></article><aside class="reading-aside"><article class="panel advice" id="advice"></article><article class="panel caution"><b>如何看待这一卦</b><p>卦象是一种观察处境、整理思路的传统工具，不是对未来的确定预言。动爻的取用与多爻占断，在不同易学传统中有不同规则；易数逐条呈现变化，不替你强行归并成唯一结论。</p><p>涉及健康、法律、重大财务或人生安全的事项，请结合现实信息并咨询相应专业人士。</p></article></aside></div>
+ <div class="result-actions"><button class="btn dark" id="new-cast">再起一卦 <b>↗</b></button><button class="btn outline" id="print">打印 / 保存 PDF</button><button class="underlink" id="copy">复制卦象摘要 →</button></div>
+</section>
+<section class="section wrap" id="catalog">
+ <div class="section-head"><div><div class="eyebrow"><span></span> THE 64 HEXAGRAMS</div><h2>六十四卦<span>。</span></h2></div><p>从乾坤到既济未济，循文王卦序浏览。<br>点选任一卦，查看卦象结构与武英殿爻辞。</p></div>
+ <div class="catalog-toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索卦名、序号或关键词"></label><div><b id="count">64</b> 卦 · 文王序</div></div>
+ <div class="hex-grid" id="hex-grid"></div><article class="panel catalog-detail hidden" id="catalog-detail"></article>
+</section>
+<section class="section wrap learn" id="learn">
+ <div class="section-head"><div><div class="eyebrow"><span></span> LEARN THE BASICS</div><h2>读易，从八卦开始<span>。</span></h2></div><p>六十四卦由八个经卦两两相重而成。<br>读懂三爻之象，便有了读卦的起点。</p></div>
+ <div class="trigrams"><div><b>☰</b><strong>乾 · 天</strong><small>健行不息</small></div><div><b>☷</b><strong>坤 · 地</strong><small>厚德载物</small></div><div><b>☳</b><strong>震 · 雷</strong><small>动而奋起</small></div><div><b>☴</b><strong>巽 · 风</strong><small>柔顺入物</small></div><div><b>☵</b><strong>坎 · 水</strong><small>习坎有信</small></div><div><b>☲</b><strong>离 · 火</strong><small>明照相续</small></div><div><b>☶</b><strong>艮 · 山</strong><small>知止有定</small></div><div><b>☱</b><strong>兑 · 泽</strong><small>悦以正应</small></div></div>
+ <div class="learn-notes"><article><small>01</small><h3>阴阳成爻</h3><p>连续的一画为阳爻（⚊），中断的一画为阴爻（⚋）。三爻构成一个经卦，六爻构成一个重卦。</p></article><article><small>02</small><h3>自下而上</h3><p>起卦先得初爻，再得二爻，直至上爻。卦画从上往下呈现；计算上下卦时不可颠倒爻位。</p></article><article><small>03</small><h3>动而有变</h3><p>老阴（六）变阳，老阳（九）变阴；少阴（八）与少阳（七）不变。动爻翻转后形成之卦。</p></article></div>
+ <article class="panel coin-table"><div class="panel-label"><b>附</b> 三枚铜钱的计数方式 <small>三钱法</small></div><div class="table-scroll"><table><thead><tr><th>三钱结果</th><th>数值</th><th>爻象</th><th>阴阳</th><th>变化</th></tr></thead><tbody><tr><td>三背</td><td>6</td><td>老阴</td><td>阴 ⚋</td><td class="change">动 · 变阳</td></tr><tr><td>一正二背</td><td>7</td><td>少阳</td><td>阳 ⚊</td><td>静 · 不变</td></tr><tr><td>二正一背</td><td>8</td><td>少阴</td><td>阴 ⚋</td><td>静 · 不变</td></tr><tr><td>三正</td><td>9</td><td>老阳</td><td>阳 ⚊</td><td class="change">动 · 变阴</td></tr></tbody></table></div></article>
+</section>
+<section class="section wrap about" id="about"><div class="about-seal">易</div><div><div class="eyebrow"><span></span> ABOUT YI SHU</div><h2>以古典为根，<br><em>以审慎为尺。</em></h2><p>易数希望把《周易》的卦象、爻辞与起卦过程，以清楚、可追溯的方式呈现在今天的屏幕上。古籍原文标注底本与逐爻来源；解读则明确标为现代阅读辅助，不替代经典，也不替代你的判断。</p><p>起卦最有价值的地方，不是替人作决定，而是帮助人在变化中看见不同的角度。</p><a class="underlink" href="https://github.com/MadisonWirtanen/Yi-Shu" target="_blank" rel="noreferrer">项目开源仓库 ↗</a></div></section>
+</main>
+<footer><div class="footer-brand"><span class="brand-symbol"><i></i><i></i><i></i></span><b>易数</b></div><p>观乎天文，以察时变；观乎人文，以化成天下。</p><div class="footer-bottom"><span>© 2026 易数 · YI SHU</span><span>经典研读与思考工具，卦象不构成现实决策依据。</span><a href="#top">回到顶部 ↑</a></div></footer>
+</div><div id="toast" class="toast" role="status"></div><script type="module" src="/src/main.js"></script>
+</body></html>

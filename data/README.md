@@ -1,0 +1,1 @@
+原始繁体数据快照位于 wuying-lines.original.json，来自 poplolioi11/yigua-wuyingdian-lines 的 wuying-lines.json。上游版本 0.1.0，DOI 10.5281/zenodo.23298982。资料范围为 64 卦 384 条爻辞及乾用九、坤用六，不含卦辞与注解。构建时用 OpenCC 将文本转换为简体，转换不是重新校勘。原文为公有领域，整理者请求保留 yigua.art网站转译署名、底本和逐爻来源。损卦上九有印墨缺损；用九、用六没有各自独立的原页定位。

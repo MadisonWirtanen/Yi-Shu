@@ -1,0 +1,22 @@
+{
+  "name": "yi-shu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "易数：易经原典查询与本地起卦工具",
+  "scripts": {
+    "convert:data": "node scripts/convert-data.mjs",
+    "dev": "npm run convert:data && vite",
+    "build": "npm run convert:data && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "opencc-js": "1.4.2"
+  },
+  "devDependencies": {
+    "vite": "6.4.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
