@@ -16,4 +16,5 @@ function deep(value) {
 const simplified = deep(source);
 await mkdir(dirname(output), { recursive:true });
 await writeFile(output, JSON.stringify(simplified, null, 2) + "\n", "utf8");
+await writeFile(resolve(root, "public/data/hexagrams-traditional.json"), JSON.stringify(source, null, 2) + "\n", "utf8");
 console.log("易数：已生成简体中文经文数据。卦数 "+simplified.hexagrams.length+"，爻辞 "+simplified.hexagrams.reduce((n,x)=>n+x.lines.length,0)+" 条。");

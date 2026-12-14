@@ -1,5 +1,6 @@
 node_modules/
 dist/
 public/data/hexagrams.json
+public/data/hexagrams-traditional.json
 .DS_Store
 *.log
