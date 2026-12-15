@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "易数 · 观变知时",
+  "short_name": "易数",
+  "description": "观卦象，察时变。以铜钱起卦，循六爻观变，读经文与白话译意。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f1e8",
+  "theme_color": "#f5f1e8",
+  "icons": [
+    {"src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"},
+    {"src": "./pwa-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
