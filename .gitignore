@@ -4,3 +4,4 @@ public/data/hexagrams.json
 public/data/hexagrams-traditional.json
 .DS_Store
 *.log
+public/apple-touch-icon.png

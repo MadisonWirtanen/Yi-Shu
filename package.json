@@ -6,9 +6,10 @@
   "description": "易数：易经原典查询与本地起卦工具",
   "scripts": {
     "convert:data": "node scripts/convert-data.mjs",
-    "dev": "npm run convert:data && vite",
-    "build": "npm run convert:data && vite build",
-    "preview": "vite preview"
+    "dev": "npm run prepare:pwa-icon && npm run convert:data && vite",
+    "build": "npm run prepare:pwa-icon && npm run convert:data && vite build",
+    "preview": "vite preview",
+    "prepare:pwa-icon": "node scripts/prepare-pwa-icon.mjs"
   },
   "dependencies": {
     "opencc-js": "1.4.2"

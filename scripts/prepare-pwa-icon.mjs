@@ -1,0 +1,11 @@
+import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+const root = process.cwd();
+const parts = ["pwa/apple-touch-icon.part-1.b64","pwa/apple-touch-icon.part-2.b64","pwa/apple-touch-icon.part-3.b64"];
+const base64 = (await Promise.all(parts.map((part) => readFile(resolve(root, part), "utf8")))).join("").trim();
+const png = Buffer.from(base64, "base64");
+const signature = Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]);
+if (png.length < 1000 || !png.subarray(0,8).equals(signature)) throw new Error("Apple Touch Icon 数据无效");
+await mkdir(resolve(root,"public"),{recursive:true});
+await writeFile(resolve(root,"public/apple-touch-icon.png"),png);
+console.log("易数：Apple Touch Icon 已生成（180 × 180）。");
