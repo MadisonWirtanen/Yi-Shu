@@ -49,3 +49,30 @@ footer{background:#203b31;color:#e9e5d9;padding:32px max(32px,calc((100vw - 1160
 .detail-line{align-items:flex-start}
 @media(max-width:1000px){.reading-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:720px){.reading-grid{grid-template-columns:1fr}.line-text-pair{grid-template-columns:1fr}.catalog-source{max-width:none}.hexagram-study>summary{align-items:flex-start;flex-wrap:wrap}}
+
+
+/* The header, footer and favicon share one geometric mark. */
+.brand-symbol{display:block;width:36px;height:36px;flex:0 0 36px;object-fit:contain;transform:none}
+.footer-brand .brand-symbol{filter:brightness(0) invert(.86) sepia(.18)}
+
+
+/* Mobile viewport stability: prevent iOS form-focus zoom and intrinsic grid overflow. */
+@media(max-width:720px){
+  html,body,.shell{width:100%;max-width:100%;overflow-x:clip}
+  .wrap{min-width:0;max-width:540px;width:calc(100% - 36px)}
+  .section,.cast-layout,.cast-main,.cast-aside,.reading-grid,.reading,.reading-aside,
+  .gua-pair,.gua-card,.gua-card-main,.line-entry,.line-entry-list,.line-text-pair,
+  .hexagram-study,.overview,.advice,.caution{min-width:0;max-width:100%}
+  input,textarea,select{font-size:16px!important}
+  #question{font-size:16px}
+  .search input,.number-fields input{font-size:16px}
+  .result-section{overflow-x:clip}
+  .line-entry,.line-text-pair>div,.line-translation,.line-stage-note,.line-source,
+  .result-meta,.result-meta>div{min-width:0;max-width:100%}
+  .line-text-pair p,.line-translation p,.line-stage-note p,.line-entry-head b,
+  .source-note,.result-meta p{overflow-wrap:anywhere;word-break:normal}
+  .line-source{align-items:flex-start}
+  .gua-card-main{flex-wrap:wrap}
+  .gua-card-foot{flex-wrap:wrap;gap:8px}
+  .result-meta time{flex-shrink:0}
+}
